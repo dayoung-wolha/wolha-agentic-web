@@ -19,14 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-Third-party notices
-
-runtime/  A patched copy of the nsdeploy browser runtime
-          (https://github.com/cognizant-ai-lab/nsdeploy), Apache License 2.0.
-          See runtime/LICENSE.txt. Copied unchanged from the
-          cognizant-ai-labs/agentic-web repository's agentify-website skill.
-vendor/korean-lunar-calendar.min.js
-          Korean lunar calendar conversion tables (Korea Astronomy and Space
-          Science Institute data), MIT License.
