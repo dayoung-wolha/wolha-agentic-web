@@ -24,6 +24,8 @@
 
 * { box-sizing: border-box; }
 
+[hidden] { display: none !important; }
+
 html { scroll-behavior: smooth; }
 
 body {
@@ -157,6 +159,7 @@ code {
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
 .field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
 .field.wide { grid-column: 1 / -1; }
+.field-hint { font-size: 11px; color: var(--muted); line-height: 1.4; }
 .field em { font-style: normal; color: var(--verm); font-size: 11px; letter-spacing: 0.04em; }
 .field input, .field select {
   font: 15px var(--sans);

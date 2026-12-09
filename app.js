@@ -106,9 +106,10 @@ function parseDate(value) {
 }
 
 function parseTime(value) {
+  // Accepts 07:30, 7:30, 0730 and 730 — people type birth times every which way.
   const text = String(value || "").trim();
   if (!text) return null;
-  const m = /^(\d{1,2}):(\d{2})$/.exec(text);
+  const m = /^(\d{1,2})\s*[:.]?\s*(\d{2})$/.exec(text);
   if (!m) return null;
   const h = Number(m[1]);
   const mi = Number(m[2]);
@@ -454,7 +455,7 @@ function node(tag, className, text) {
 }
 
 function renderChart(out, chart) {
-  if (!out) return;
+  if (!out || typeof document === "undefined") return;
   out.replaceChildren();
 
   const head = node("div", "chart-head");
@@ -505,7 +506,7 @@ function renderChart(out, chart) {
 }
 
 function renderCards(out, spread) {
-  if (!out) return;
+  if (!out || typeof document === "undefined") return;
   out.replaceChildren();
   out.append(node("p", "cards-topic", `${spread.topic.title} · ${spread.bandLabel}`));
   const wrap = node("div", "card-row");
@@ -528,7 +529,7 @@ function renderCards(out, spread) {
 }
 
 function renderReading(out, reading) {
-  if (!out) return;
+  if (!out || typeof document === "undefined") return;
   out.replaceChildren();
   out.append(node("h4", "reading-headline", reading.headline));
 
@@ -581,6 +582,7 @@ function inline(text) {
 }
 
 function renderClearButton(show) {
+  if (typeof document === "undefined") return;
   const button = document.getElementById("clear-reading");
   if (button) button.hidden = !show;
 }

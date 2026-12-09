@@ -35,7 +35,7 @@
     <section class="hero">
       <div class="wrap">
         <p class="eyebrow">Open Agentic Web Challenge · Cognizant × MIT NANDA × Mozilla Otari × AWS</p>
-        <h1>Three agents.<br>One reading that never guesses.</h1>
+        <h1>Three specialists.<br>One reading that never guesses.</h1>
         <p class="lede">
           Wolha computes your Korean Four Pillars chart and draws your tarot spread
           <strong>inside this page</strong> — the astronomy, the solar terms, the deck and the shuffles
@@ -48,7 +48,7 @@
         </p>
         <ul class="hero-facts">
           <li><span>0</span> server calls for a chart</li>
-          <li><span>3</span> agents in one JSON network</li>
+          <li><span>4</span> agents in one JSON network</li>
           <li><span>BYOK</span> your model, your key</li>
         </ul>
       </div>
@@ -71,7 +71,9 @@
             </label>
             <label class="field">
               <span>Birth time <em>optional</em></span>
-              <input type="time" id="birth-time" name="birthTime">
+              <input type="text" id="birth-time" name="birthTime" inputmode="numeric" autocomplete="off"
+                     maxlength="5" placeholder="07:30 (24-hour)" aria-describedby="birth-time-hint">
+              <small id="birth-time-hint" class="field-hint">Leave empty if you don't know it — you get six characters instead of eight.</small>
             </label>
             <label class="field">
               <span>Calendar</span>
