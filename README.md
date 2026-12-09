@@ -36,10 +36,11 @@ Built for the [Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.
 4. Ask: *"Read my chart. I was born on 1999-01-08 at 07:30, solar calendar."*
    or *"Draw three cards about my career."*
 
-**Without a key.** The runtime also ships a deterministic mock router. In **⚙ AI model
-settings → Advanced settings**, set the provider URL to `browser://mock` and save: the chat
-answers with the mock so you can see the flow (turns, tool calls, the page being written),
-with no model behind it. Real readings need a real key.
+**Without a key.** The page's own reading room — the chart, the five elements and the cards —
+needs no key at all, and it is the part that must never be guessed. Only the chat needs a
+model. (The runtime also has a deterministic mock router for sites whose manifest declares
+`"mock": true`; this site does not, because a published site should always answer from a
+real model.)
 
 **Your key.** The key stays in this origin's browser storage and is sent only to the provider
 you pick. On `localhost` the runtime additionally mirrors it into a cookie for convenience;
