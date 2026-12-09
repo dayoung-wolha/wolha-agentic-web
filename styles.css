@@ -318,6 +318,17 @@ code {
 #agent-app .ns-tbox { background: #201c2b; border-color: var(--ns-border); }
 #agent-app .ns-anode.idle { opacity: 1; }
 #agent-app .ns-pill { background: #2b2438; color: var(--ns-fg); }
+/* The settings panel's own fields are white by default; theme them with the page. */
+#agent-app .ns-settings input,
+#agent-app .ns-settings select {
+  background: #201c2b;
+  color: var(--ink);
+  border: 1px solid var(--ns-border);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+#agent-app .ns-settings input::placeholder { color: var(--ns-muted); }
+#agent-app .ns-settings-advanced summary { color: var(--ink); }
 #agent-app .ns-msg { overflow-wrap: break-word; }
 #agent-app .ns-consent-actions { flex-wrap: wrap; }
 #agent-app .ns-consent-actions button { white-space: nowrap; }
