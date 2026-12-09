@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Wolha">
+  <rect width="64" height="64" rx="14" fill="#0c0b10"/>
+  <circle cx="42" cy="22" r="11" fill="#e2b96f"/>
+  <circle cx="47" cy="19" r="10" fill="#0c0b10"/>
+  <path d="M14 40h36" stroke="#d9483a" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M18 48h28" stroke="#e2b96f" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+</svg>

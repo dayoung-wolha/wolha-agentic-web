@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wolha 月下 — an open agentic reading room</title>
+  <meta name="description" content="Wolha computes your Korean Four Pillars (Saju) chart and draws a tarot spread in your browser, then three agents read them together. An open agentic website built on the Worldwide Agentic Web MVP spec.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="canonical" href="https://dayoung-wolha.github.io/wolha-agentic-web/">
+  <!-- The lunar calendar table lets visitors enter a lunar birthday. It is a local file. -->
+  <script src="vendor/korean-lunar-calendar.min.js"></script>
+  <script type="module" src="app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#room">Skip to the reading room</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark">月下</span>
+        <span class="brand-text">Wolha<small>open agentic reading room</small></span>
+      </a>
+      <nav class="site-nav" aria-label="Sections">
+        <a href="#room">The room</a>
+        <a href="#assistant">Ask Wolha</a>
+        <a href="#network">The network</a>
+        <a href="https://github.com/dayoung-wolha/wolha-agentic-web" rel="noopener">Source</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Open Agentic Web Challenge · Cognizant × MIT NANDA × Mozilla Otari × AWS</p>
+        <h1>Three agents.<br>One reading that never guesses.</h1>
+        <p class="lede">
+          Wolha computes your Korean Four Pillars chart and draws your tarot spread
+          <strong>inside this page</strong> — the astronomy, the solar terms, the deck and the shuffles
+          are all local code. The agents only interpret what those engines return, so the chart you
+          see is the chart they read.
+        </p>
+        <p class="hero-actions">
+          <a class="button" href="#room">Read your chart</a>
+          <a class="button ghost" href="#assistant">Talk to the agents</a>
+        </p>
+        <ul class="hero-facts">
+          <li><span>0</span> server calls for a chart</li>
+          <li><span>3</span> agents in one JSON network</li>
+          <li><span>BYOK</span> your model, your key</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="room" class="room wrap" aria-labelledby="room-title">
+      <h2 id="room-title" class="section-title">The reading room</h2>
+      <p class="section-note">Everything in this section works without the assistant: the page itself is the product.</p>
+
+      <div class="room-grid">
+        <article class="panel" aria-labelledby="chart-title">
+          <header class="panel-head">
+            <h3 id="chart-title"><span class="step">1</span> Your Four Pillars</h3>
+            <p>Saju (四柱) is read from the exact moment of birth, so the solar terms matter. Enter the date you were born.</p>
+          </header>
+          <form id="chart-form" class="form-grid" novalidate>
+            <label class="field">
+              <span>Birth date</span>
+              <input type="date" id="birth-date" name="birthDate" min="1900-01-01" max="2027-12-31" required>
+            </label>
+            <label class="field">
+              <span>Birth time <em>optional</em></span>
+              <input type="time" id="birth-time" name="birthTime">
+            </label>
+            <label class="field">
+              <span>Calendar</span>
+              <select id="calendar" name="calendar">
+                <option value="solar">Solar (양력)</option>
+                <option value="lunar">Lunar (음력)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Reading for</span>
+              <select id="gender" name="gender">
+                <option value="">Prefer not to say</option>
+                <option value="female">A woman</option>
+                <option value="male">A man</option>
+              </select>
+            </label>
+            <p class="form-actions">
+              <button type="submit" class="button">Compute my chart</button>
+            </p>
+            <p class="form-error" id="chart-error" role="alert"></p>
+          </form>
+          <div id="chart-out" class="result" aria-live="polite">
+            <p class="placeholder">Your pillars, elements and day master appear here.</p>
+          </div>
+        </article>
+
+        <article class="panel" aria-labelledby="tarot-title">
+          <header class="panel-head">
+            <h3 id="tarot-title"><span class="step">2</span> Three cards</h3>
+            <p>Choose what you are asking about. The deck is the 22 Major Arcana; the draw and the reversals are random, in your browser.</p>
+          </header>
+          <form id="tarot-form" class="form-grid" novalidate>
+            <label class="field wide">
+              <span>Your question is about</span>
+              <select id="topic" name="topic">
+                <option value="love">Love · what someone feels</option>
+                <option value="reunion">Reunion · contact and return</option>
+                <option value="money">Money · work and income</option>
+                <option value="today">Today · the next move</option>
+              </select>
+            </label>
+            <p class="form-actions">
+              <button type="submit" class="button">Draw three cards</button>
+            </p>
+          </form>
+          <div id="cards-out" class="result" aria-live="polite">
+            <p class="placeholder">Three cards appear here, with their position and meaning.</p>
+          </div>
+        </article>
+      </div>
+
+      <article class="panel reading-panel" aria-labelledby="reading-title">
+        <header class="panel-head">
+          <h3 id="reading-title"><span class="step">3</span> Your written reading</h3>
+          <p>The chart and the cards are facts. The reading is the part that needs interpretation — ask the agents below, and their report lands here.</p>
+        </header>
+        <div id="reading-out" class="reading" aria-live="polite">
+          <p class="placeholder">
+            Nothing written yet. Compute your chart and draw your cards, then ask the assistants for a
+            reading — or press <strong>Ask Wolha</strong> below.
+          </p>
+        </div>
+        <p class="reading-actions">
+          <button type="button" id="clear-reading" class="button ghost small" hidden>Clear this reading</button>
+        </p>
+      </article>
+    </section>
+
+    <section id="assistant" class="assistant wrap" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Wolha</h2>
+      <p class="assistant-lede">
+        Three agents work on one question: a Saju analyst, a tarot reader and a report writer. Each of them
+        reads this page's own engines through the tools below, so no one has to invent your chart.
+      </p>
+      <p class="assistant-note">Your messages, and the page data the agents read, go to the LLM provider you choose in the settings below. Your birth data is only computed here and sent to a model if you ask for a reading.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <section id="network" class="wrap network" aria-labelledby="network-title">
+      <h2 id="network-title" class="section-title">The network behind the room</h2>
+      <p class="section-note">
+        One public JSON file describes the whole team. This page's runtime loads it and the visitor's
+        browser runs it — no agent server, no API keys of ours.
+      </p>
+      <ol class="agent-line">
+        <li>
+          <span class="agent-role">Front agent</span>
+          <strong>wolha_concierge</strong>
+          <p>Takes the question, asks for the birth details it needs, and hands each part to the specialist who owns it.</p>
+        </li>
+        <li>
+          <span class="agent-role">Specialist</span>
+          <strong>saju_analyst</strong>
+          <p>Calls <code>website_compute_saju_chart</code> — the page's solar-term engine — and reads the pillars, elements and day master it returns.</p>
+        </li>
+        <li>
+          <span class="agent-role">Specialist</span>
+          <strong>tarot_reader</strong>
+          <p>Calls <code>website_draw_tarot_cards</code>, which shuffles the 22 Major Arcana in the page, and reads the three positions.</p>
+        </li>
+        <li>
+          <span class="agent-role">Specialist</span>
+          <strong>report_writer</strong>
+          <p>Joins both answers into one reading and calls <code>website_publish_reading</code> to put it on this page.</p>
+        </li>
+      </ol>
+      <div class="spec-grid">
+        <div>
+          <h3>Open by design</h3>
+          <ul>
+            <li><a href="agent-manifest.json">agent-manifest.json</a> — the site's public index</li>
+            <li><a href="wolha_saju_tarot.network.json">wolha_saju_tarot.network.json</a> — the resolved network</li>
+            <li><a href="bridge/action-bridge.html">bridge/action-bridge.html</a> — how other agentic sites call these reads</li>
+            <li><a href="https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md" rel="noopener">Worldwide Agentic Web MVP spec</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>What the room will not do</h3>
+          <ul>
+            <li>It does not predict a fixed future, give medical, legal or money advice, or pick lottery numbers.</li>
+            <li>It does not keep accounts, take payments or store your birth data on a server.</li>
+            <li>Readings are for reflection. If a question is a health or safety matter, see a professional.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>
+        <strong>Wolha 月下</strong> · an open agentic website · MIT licensed ·
+        <a href="https://github.com/dayoung-wolha/wolha-agentic-web" rel="noopener">source on GitHub</a>
+      </p>
+      <p class="fine">
+        Saju computation: solar-term astronomy (Meeus, low precision; ±10 min) with Korean lunar calendar tables (KASI, MIT).
+        Built for the Open Agentic Web Challenge, 2027.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "wolha_saju_tarot",
+      "front_man": "wolha_concierge",
+      "aliases": [
+        "wolha_saju_tarot",
+        "wolha_concierge"
+      ],
+      "url": "wolha_saju_tarot"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "brand": "Wolha 月下 · Reading room",
+  "networks": [
+    {
+      "name": "wolha_saju_tarot",
+      "front_man": "wolha_concierge",
+      "hocon": "./wolha_saju_tarot.network.json",
+      "description": "Compute your Four Pillars chart and draw three tarot cards here, then let three agents read them together.",
+      "tags": [
+        "agentified-website",
+        "saju",
+        "tarot",
+        "korean",
+        "divination"
+      ],
+      "sample_queries": [
+        "Read my chart. I was born on 1999-01-08 at 07:30, solar calendar.",
+        "What does my chart say about how I handle money? I was born on 1995-06-14 and I don't know my birth time.",
+        "Draw three tarot cards for my career question.",
+        "Give me a full reading for love: my chart and the cards together, and put the report on the page. I was born on 1999-01-08 at 07:30.",
+        "Tell me the exact date I will get married.",
+        "I would rather talk to a human reader. Can I book one?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Page-local actions only. This room calls no other agent site."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "wolha_saju_tarot",
+    "front_man": "wolha_concierge",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#7d2e1f",
+    "accent": "#a8531f"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "wolha_saju_tarot",
+        "front_man": "wolha_concierge",
+        "aliases": [
+          "wolha_saju_tarot",
+          "wolha_concierge"
+        ],
+        "url": "wolha_saju_tarot"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_site_state",
+      "compute_saju_chart",
+      "draw_tarot_cards",
+      "publish_reading"
+    ]
+  }
+}
