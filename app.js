@@ -450,7 +450,13 @@ function placeholder(text) {
 function node(tag, className, text) {
   const el = document.createElement(tag);
   if (className) el.className = className;
-  if (text !==undefined && text !== null) el.textContent = text;
+  // `text` is usually a string, but a list item takes an inline fragment so that bold
+  // and code inside a bullet survive.
+  if (typeof text === "string" || typeof text === "number") {
+    el.textContent = String(text);
+  } else if (text) {
+    el.append(text);
+  }
   return el;
 }
 
