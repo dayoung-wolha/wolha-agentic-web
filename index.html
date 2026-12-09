@@ -6,7 +6,7 @@
   <title>Wolha 月下 — an open agentic reading room</title>
   <meta name="description" content="Wolha computes your Korean Four Pillars (Saju) chart and draws a tarot spread in your browser, then three agents read them together. An open agentic website built on the Worldwide Agentic Web MVP spec.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2026-12-10a">
   <link rel="canonical" href="https://dayoung-wolha.github.io/wolha-agentic-web/">
   <!-- The lunar calendar table lets visitors enter a lunar birthday. It is a local file. -->
   <script src="vendor/korean-lunar-calendar.min.js"></script>
@@ -73,7 +73,6 @@
               <span>Birth time <em>optional</em></span>
               <input type="text" id="birth-time" name="birthTime" inputmode="numeric" autocomplete="off"
                      maxlength="5" placeholder="07:30 (24-hour)" aria-describedby="birth-time-hint">
-              <small id="birth-time-hint" class="field-hint">Leave empty if you don't know it — you get six characters instead of eight.</small>
             </label>
             <label class="field">
               <span>Calendar</span>
@@ -90,6 +89,7 @@
                 <option value="male">A man</option>
               </select>
             </label>
+            <small id="birth-time-hint" class="field-hint">No birth time? Leave it empty — you get six characters instead of eight.</small>
             <p class="form-actions">
               <button type="submit" class="button">Compute my chart</button>
             </p>

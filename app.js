@@ -543,23 +543,47 @@ function renderReading(out, reading) {
   out.append(meta);
 
   const body = node("div", "reading-body");
-  reading.body.split(/\n{2,}/).forEach((block) => {
-    const text = block.trim();
-    if (!text) return;
-    if (/^#{2,4}\s/.test(text)) {
-      body.append(node("h5", "", text.replace(/^#{2,4}\s/, "")));
-      return;
-    }
-    if (/^([-*•]|\d+\.)\s/m.test(text) && text.split("\n").every((line) => /^([-*•]|\d+\.)\s/.test(line.trim()))) {
-      const list = node("ul", "");
-      text.split("\n").forEach((line) => list.append(node("li", "", inline(line.replace(/^([-*•]|\d+\.)\s+/, "")))));
-      body.append(list);
-      return;
-    }
+  // A small, safe line reader: "## " headings, "- " bullets, blank lines between
+  // paragraphs. Everything else is a paragraph. No HTML from the model is trusted.
+  let paragraph = [];
+  let list = null;
+  const flushParagraph = () => {
+    if (!paragraph.length) return;
     const p = node("p", "");
-    p.append(inline(text.replace(/\n/g, " ")));
+    p.append(inline(paragraph.join(" ")));
     body.append(p);
+    paragraph = [];
+  };
+  const flushList = () => {
+    if (list) body.append(list);
+    list = null;
+  };
+  reading.body.split(/\r?\n/).forEach((raw) => {
+    const line = raw.trim();
+    if (!line) {
+      flushParagraph();
+      flushList();
+      return;
+    }
+    const heading = /^#{2,4}\s+(.*)$/.exec(line);
+    if (heading) {
+      flushParagraph();
+      flushList();
+      body.append(node("h5", "", heading[1]));
+      return;
+    }
+    const bullet = /^([-*•]|\d+\.)\s+(.*)$/.exec(line);
+    if (bullet) {
+      flushParagraph();
+      if (!list) list = node("ul", "");
+      list.append(node("li", "", inline(bullet[2])));
+      return;
+    }
+    flushList();
+    paragraph.push(line);
   });
+  flushParagraph();
+  flushList();
   out.append(body);
   out.append(node("p", "reading-disclaimer", "A reading is a mirror for reflection, not a prediction of a fixed future, and not medical, legal or financial advice."));
 }
