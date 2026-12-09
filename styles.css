@@ -312,6 +312,12 @@ code {
 #agent-app .ns-w-choice:disabled:hover { background: #201c2b; }
 #agent-app .ns-consent { background: #2a2214; }
 #agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
+/* The runtime's agent cards and graph boxes are white by default; on this dark page the
+   names would vanish. */
+#agent-app .ns-anode,
+#agent-app .ns-tbox { background: #201c2b; border-color: var(--ns-border); }
+#agent-app .ns-anode.idle { opacity: 1; }
+#agent-app .ns-pill { background: #2b2438; color: var(--ns-fg); }
 #agent-app .ns-msg { overflow-wrap: break-word; }
 #agent-app .ns-consent-actions { flex-wrap: wrap; }
 #agent-app .ns-consent-actions button { white-space: nowrap; }
